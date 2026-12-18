@@ -1,0 +1,62 @@
+Experiment 3.4 - FCFS Process Scheduling Test Cases Specification (T01 - T10)
+=============================================================================
+
+T01: Default 10 Processes
+- Action: Option 1 (List processes), Option 4 (Schedule)
+- Workload: P0(0,3), P1(1,5), P2(2,5), P3(3,2), P4(4,4), P5(5,3), P6(6,6), P7(7,2), P8(8,4), P9(9,1)
+- Expected: Total service = 35, Final completion = 35, Total idle = 0,
+            Average waiting time = 12.70, Average turnaround time = 16.20, CPU utilization = 100.00%
+
+T04 (Part 1 - 3 Repeated Arrival Modifications on Default 10 Processes):
+- Mod 1: Option 3 -> Change P9 arrival 9 -> 0; Option 4 (Schedule)
+  Expected: P9 ties P0 at arrival 0; creation order keeps P0 first, then P9 runs 2nd (3..4), reducing Avg WT & Avg TAT.
+- Mod 2: Option 3 -> Change P5 arrival 5 -> 0; Option 4 (Schedule)
+  Expected: 3-way tie at arrival 0 (P0, P5, P9); creation order preserved strictly as P0 -> P5 -> P9.
+- Mod 3: Option 3 -> Change P0 arrival 0 -> 12; Option 4 (Schedule); Option 1 (List)
+  Expected: P5 -> P9 execute first at t=0; P0 moves to end of schedule; Option 1 confirms original PCB array positions P0..P9 unchanged.
+
+T05: Reject Duplicate PID
+- Action: Option 2 -> PID=3, Arrival=1, Service=2
+- Expected: Error: duplicate PID P3.
+
+T06: Reject Negative Arrival Time and Zero Service Time
+- Action A: Option 2 -> PID=10, Arrival=-2, Service=3
+  Expected: Error: arrival time must be non-negative (>= 0).
+- Action B: Option 2 -> PID=10, Arrival=2, Service=0
+  Expected: Error: service time must be positive (> 0).
+
+T09: Reject Invalid Arrival Update
+- Action A: Option 3 -> PID=2, New Arrival=-4
+  Expected: Error: arrival time must be non-negative (>= 0).
+- Action B: Option 3 -> PID=2, New Arrival=abc
+  Expected: Error: invalid arrival time input.
+
+T10: Reject Nonexistent PID Change
+- Action: Option 3 -> PID=99
+- Expected: Error: PID P99 does not exist.
+
+T07: Handle Empty Process Set
+- Action: Option 6 (Clear all), Option 1 (List), Option 4 (Schedule)
+- Expected: Clear removes all processes; List reports empty; Schedule reports empty without division by zero.
+
+T02 & T04 (Part 2 - Equal Arrival Times, Stable Order, and Slide 14 Reorder):
+- Action A: Add P1(4,2), Add P2(0,3), Schedule
+  Expected: P2 runs 0..3, IDLE 3..4 (duration=1), P1 runs 4..6; Total idle = 1, CPU util = 83.33%.
+- Action B: Change P1 arrival 4 -> 0, Add P3(0,4), Schedule
+  Expected: All three arrive at 0; stable insertion sort preserves creation order P1(0..2) -> P2(2..5) -> P3(5..9); Avg WT = 2.33, Avg TAT = 5.33, CPU util = 100.00%.
+
+T03: CPU Idle Intervals (Slide 15 Example)
+- Action: Clear all, Add P1(5,2), Add P2(10,3), Schedule
+- Expected: IDLE 0..5 (5), P1 5..7, IDLE 7..10 (3), P2 10..13;
+            Total service = 5, Total idle = 8 (2 idle intervals), Final completion = 13,
+            Average WT = 0.00, Average TAT = 2.50, CPU utilization = 38.46%.
+
+T08: Upper Time Limit (30000 + 30000 using 32-bit long)
+- Action: Clear all, Add P1(30000,30000), Add P2(30000,10000), Schedule
+- Expected: IDLE 0..30000, P1 30000..60000 (no 16-bit int overflow > 32767), P2 60000..70000;
+            Total service = 40000, Total idle = 30000, Final completion = 70000,
+            Average WT = 15000.00, Average TAT = 35000.00, CPU utilization = 57.14%.
+
+Restore Defaults & Clean Exit:
+- Action: Option 5 (Restore defaults), Option 4 (Schedule), Option 0 (Exit)
+- Expected: Restores P0..P9 defaults (Avg WT = 12.70, Avg TAT = 16.20, CPU util = 100.00%) and exits cleanly.

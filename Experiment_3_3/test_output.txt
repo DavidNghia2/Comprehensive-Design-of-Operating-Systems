@@ -1,0 +1,122 @@
+
+Experiment 3.3: P/V semaphore simulation (ANSI C / DOS)
+Five semaphores s0..s4, each initially 1; processes P0..P19.
+Commands:
+  wait(s1,2)    P operation: P2 requests semaphore s1
+  signal(s1)    V operation: release s1
+  showdetail    Display semaphore values and waiting queues
+  help          Display these instructions
+  exit          Quit the simulator
+Note: signal(s1) releases its current owner (manual syntax has no PID).
+This simulates process states; it does not create actual OS processes.
+
+cmd: 
+=== SEMAPHORE STATES ===
+s0 | count=1 | owner=none | waiting=[]
+s1 | count=1 | owner=none | waiting=[]
+s2 | count=1 | owner=none | waiting=[]
+s3 | count=1 | owner=none | waiting=[]
+s4 | count=1 | owner=none | waiting=[]
+========================
+
+cmd: ACQUIRED: P2 holds s1 (count=0).
+cmd: BLOCKED: P3 waits on s1 (count=-1).
+cmd: BLOCKED: P4 waits on s1 (count=-2).
+cmd: 
+=== SEMAPHORE STATES ===
+s0 | count=1 | owner=none | waiting=[]
+s1 | count=-2 | owner=P2 | waiting=[P3, P4]
+s2 | count=1 | owner=none | waiting=[]
+s3 | count=1 | owner=none | waiting=[]
+s4 | count=1 | owner=none | waiting=[]
+========================
+
+cmd: RELEASED: P2 signals s1; WOKEN: P3 now holds it (count=-1).
+cmd: 
+=== SEMAPHORE STATES ===
+s0 | count=1 | owner=none | waiting=[]
+s1 | count=-1 | owner=P3 | waiting=[P4]
+s2 | count=1 | owner=none | waiting=[]
+s3 | count=1 | owner=none | waiting=[]
+s4 | count=1 | owner=none | waiting=[]
+========================
+
+cmd: RELEASED: P3 signals s1; WOKEN: P4 now holds it (count=0).
+cmd: 
+=== SEMAPHORE STATES ===
+s0 | count=1 | owner=none | waiting=[]
+s1 | count=0 | owner=P4 | waiting=[]
+s2 | count=1 | owner=none | waiting=[]
+s3 | count=1 | owner=none | waiting=[]
+s4 | count=1 | owner=none | waiting=[]
+========================
+
+cmd: RELEASED: P4 signals s1; now free (count=1).
+cmd: 
+=== SEMAPHORE STATES ===
+s0 | count=1 | owner=none | waiting=[]
+s1 | count=1 | owner=none | waiting=[]
+s2 | count=1 | owner=none | waiting=[]
+s3 | count=1 | owner=none | waiting=[]
+s4 | count=1 | owner=none | waiting=[]
+========================
+
+cmd: ACQUIRED: P0 holds s0 (count=0).
+cmd: ACQUIRED: P1 holds s1 (count=0).
+cmd: ACQUIRED: P5 holds s2 (count=0).
+cmd: ACQUIRED: P6 holds s3 (count=0).
+cmd: ACQUIRED: P7 holds s4 (count=0).
+cmd: 
+=== SEMAPHORE STATES ===
+s0 | count=0 | owner=P0 | waiting=[]
+s1 | count=0 | owner=P1 | waiting=[]
+s2 | count=0 | owner=P5 | waiting=[]
+s3 | count=0 | owner=P6 | waiting=[]
+s4 | count=0 | owner=P7 | waiting=[]
+========================
+
+cmd: BLOCKED: P8 waits on s0 (count=-1).
+cmd: BLOCKED: P9 waits on s0 (count=-2).
+cmd: BLOCKED: P10 waits on s2 (count=-1).
+cmd: BLOCKED: P11 waits on s3 (count=-1).
+cmd: BLOCKED: P12 waits on s4 (count=-1).
+cmd: BLOCKED: P19 waits on s4 (count=-2).
+cmd: 
+=== SEMAPHORE STATES ===
+s0 | count=-2 | owner=P0 | waiting=[P8, P9]
+s1 | count=0 | owner=P1 | waiting=[]
+s2 | count=-1 | owner=P5 | waiting=[P10]
+s3 | count=-1 | owner=P6 | waiting=[P11]
+s4 | count=-2 | owner=P7 | waiting=[P12, P19]
+========================
+
+cmd: ERROR: Unknown semaphore 's5'. Use s0..s4.
+cmd: ERROR: Unknown semaphore 's9'. Use s0..s4.
+cmd: ERROR: PID must be between 0 and 19.
+cmd: ERROR: Invalid command. Type help for syntax.
+cmd: ERROR: P0 already holds s0.
+cmd: ERROR: P8 is blocked on s0 and cannot issue another operation.
+cmd: ERROR: Invalid command. Type help for syntax.
+cmd: ERROR: Invalid command. Type help for syntax.
+cmd: RELEASED: P0 signals s0; WOKEN: P8 now holds it (count=-1).
+cmd: RELEASED: P8 signals s0; WOKEN: P9 now holds it (count=0).
+cmd: RELEASED: P9 signals s0; now free (count=1).
+cmd: ERROR: s0 is free. No resource to release.
+cmd: RELEASED: P1 signals s1; now free (count=1).
+cmd: RELEASED: P5 signals s2; WOKEN: P10 now holds it (count=0).
+cmd: RELEASED: P10 signals s2; now free (count=1).
+cmd: RELEASED: P6 signals s3; WOKEN: P11 now holds it (count=0).
+cmd: RELEASED: P11 signals s3; now free (count=1).
+cmd: RELEASED: P7 signals s4; WOKEN: P12 now holds it (count=-1).
+cmd: RELEASED: P12 signals s4; WOKEN: P19 now holds it (count=0).
+cmd: RELEASED: P19 signals s4; now free (count=1).
+cmd: 
+=== SEMAPHORE STATES ===
+s0 | count=1 | owner=none | waiting=[]
+s1 | count=1 | owner=none | waiting=[]
+s2 | count=1 | owner=none | waiting=[]
+s3 | count=1 | owner=none | waiting=[]
+s4 | count=1 | owner=none | waiting=[]
+========================
+
+cmd: Simulator closed.

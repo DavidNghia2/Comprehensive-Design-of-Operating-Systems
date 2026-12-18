@@ -1,0 +1,599 @@
+Experiment 3.4 - FCFS Process Scheduling Simulation (ANSI C89)
+Loaded 10 default processes (P0..P9).
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: 
+=== PROCESS LIST (CREATION ORDER) ===
+Order  PID   Arrival  Service
+------------------------------
+0      P0    0        3       
+1      P1    1        5       
+2      P2    2        5       
+3      P3    3        2       
+4      P4    4        4       
+5      P5    5        3       
+6      P6    6        6       
+7      P7    7        2       
+8      P8    8        4       
+9      P9    9        1       
+Total processes: 10
+
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: 
+=== CPU EXECUTION TIMELINE ===
+RUN : P0 from 0 to 3 (arrival=0, service=3)
+RUN : P1 from 3 to 8 (arrival=1, service=5)
+RUN : P2 from 8 to 13 (arrival=2, service=5)
+RUN : P3 from 13 to 15 (arrival=3, service=2)
+RUN : P4 from 15 to 19 (arrival=4, service=4)
+RUN : P5 from 19 to 22 (arrival=5, service=3)
+RUN : P6 from 22 to 28 (arrival=6, service=6)
+RUN : P7 from 28 to 30 (arrival=7, service=2)
+RUN : P8 from 30 to 34 (arrival=8, service=4)
+RUN : P9 from 34 to 35 (arrival=9, service=1)
+
+=== FCFS SCHEDULING RESULTS ===
+PID   Arrival  Service  Start    Finish   Waiting  Turnaround
+-------------------------------------------------------------
+P0    0        3        0        3        0        3         
+P1    1        5        3        8        2        7         
+P2    2        5        8        13       6        11        
+P3    3        2        13       15       10       12        
+P4    4        4        15       19       11       15        
+P5    5        3        19       22       14       17        
+P6    6        6        22       28       16       22        
+P7    7        2        28       30       21       23        
+P8    8        4        30       34       22       26        
+P9    9        1        34       35       25       26        
+-------------------------------------------------------------
+Total processes        : 10
+Total service time     : 35
+Total idle time        : 0 (0 idle interval(s))
+Final completion time  : 35
+Average waiting time   : 12.70
+Average turnaround time: 16.20
+CPU utilization        : 100.00%
+
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Enter PID to modify: Enter new Arrival Time (>= 0): Updated P9 arrival time: 9 -> 0.
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: 
+=== CPU EXECUTION TIMELINE ===
+RUN : P0 from 0 to 3 (arrival=0, service=3)
+RUN : P9 from 3 to 4 (arrival=0, service=1)
+RUN : P1 from 4 to 9 (arrival=1, service=5)
+RUN : P2 from 9 to 14 (arrival=2, service=5)
+RUN : P3 from 14 to 16 (arrival=3, service=2)
+RUN : P4 from 16 to 20 (arrival=4, service=4)
+RUN : P5 from 20 to 23 (arrival=5, service=3)
+RUN : P6 from 23 to 29 (arrival=6, service=6)
+RUN : P7 from 29 to 31 (arrival=7, service=2)
+RUN : P8 from 31 to 35 (arrival=8, service=4)
+
+=== FCFS SCHEDULING RESULTS ===
+PID   Arrival  Service  Start    Finish   Waiting  Turnaround
+-------------------------------------------------------------
+P0    0        3        0        3        0        3         
+P9    0        1        3        4        3        4         
+P1    1        5        4        9        3        8         
+P2    2        5        9        14       7        12        
+P3    3        2        14       16       11       13        
+P4    4        4        16       20       12       16        
+P5    5        3        20       23       15       18        
+P6    6        6        23       29       17       23        
+P7    7        2        29       31       22       24        
+P8    8        4        31       35       23       27        
+-------------------------------------------------------------
+Total processes        : 10
+Total service time     : 35
+Total idle time        : 0 (0 idle interval(s))
+Final completion time  : 35
+Average waiting time   : 11.30
+Average turnaround time: 14.80
+CPU utilization        : 100.00%
+
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Enter PID to modify: Enter new Arrival Time (>= 0): Updated P5 arrival time: 5 -> 0.
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: 
+=== CPU EXECUTION TIMELINE ===
+RUN : P0 from 0 to 3 (arrival=0, service=3)
+RUN : P5 from 3 to 6 (arrival=0, service=3)
+RUN : P9 from 6 to 7 (arrival=0, service=1)
+RUN : P1 from 7 to 12 (arrival=1, service=5)
+RUN : P2 from 12 to 17 (arrival=2, service=5)
+RUN : P3 from 17 to 19 (arrival=3, service=2)
+RUN : P4 from 19 to 23 (arrival=4, service=4)
+RUN : P6 from 23 to 29 (arrival=6, service=6)
+RUN : P7 from 29 to 31 (arrival=7, service=2)
+RUN : P8 from 31 to 35 (arrival=8, service=4)
+
+=== FCFS SCHEDULING RESULTS ===
+PID   Arrival  Service  Start    Finish   Waiting  Turnaround
+-------------------------------------------------------------
+P0    0        3        0        3        0        3         
+P5    0        3        3        6        3        6         
+P9    0        1        6        7        6        7         
+P1    1        5        7        12       6        11        
+P2    2        5        12       17       10       15        
+P3    3        2        17       19       14       16        
+P4    4        4        19       23       15       19        
+P6    6        6        23       29       17       23        
+P7    7        2        29       31       22       24        
+P8    8        4        31       35       23       27        
+-------------------------------------------------------------
+Total processes        : 10
+Total service time     : 35
+Total idle time        : 0 (0 idle interval(s))
+Final completion time  : 35
+Average waiting time   : 11.60
+Average turnaround time: 15.10
+CPU utilization        : 100.00%
+
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Enter PID to modify: Enter new Arrival Time (>= 0): Updated P0 arrival time: 0 -> 12.
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: 
+=== CPU EXECUTION TIMELINE ===
+RUN : P5 from 0 to 3 (arrival=0, service=3)
+RUN : P9 from 3 to 4 (arrival=0, service=1)
+RUN : P1 from 4 to 9 (arrival=1, service=5)
+RUN : P2 from 9 to 14 (arrival=2, service=5)
+RUN : P3 from 14 to 16 (arrival=3, service=2)
+RUN : P4 from 16 to 20 (arrival=4, service=4)
+RUN : P6 from 20 to 26 (arrival=6, service=6)
+RUN : P7 from 26 to 28 (arrival=7, service=2)
+RUN : P8 from 28 to 32 (arrival=8, service=4)
+RUN : P0 from 32 to 35 (arrival=12, service=3)
+
+=== FCFS SCHEDULING RESULTS ===
+PID   Arrival  Service  Start    Finish   Waiting  Turnaround
+-------------------------------------------------------------
+P5    0        3        0        3        0        3         
+P9    0        1        3        4        3        4         
+P1    1        5        4        9        3        8         
+P2    2        5        9        14       7        12        
+P3    3        2        14       16       11       13        
+P4    4        4        16       20       12       16        
+P6    6        6        20       26       14       20        
+P7    7        2        26       28       19       21        
+P8    8        4        28       32       20       24        
+P0    12       3        32       35       20       23        
+-------------------------------------------------------------
+Total processes        : 10
+Total service time     : 35
+Total idle time        : 0 (0 idle interval(s))
+Final completion time  : 35
+Average waiting time   : 10.90
+Average turnaround time: 14.40
+CPU utilization        : 100.00%
+
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: 
+=== PROCESS LIST (CREATION ORDER) ===
+Order  PID   Arrival  Service
+------------------------------
+0      P0    12       3       
+1      P1    1        5       
+2      P2    2        5       
+3      P3    3        2       
+4      P4    4        4       
+5      P5    0        3       
+6      P6    6        6       
+7      P7    7        2       
+8      P8    8        4       
+9      P9    0        1       
+Total processes: 10
+
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Enter PID (non-negative integer): Enter Arrival Time (>= 0): Enter Service Time (> 0): Error: duplicate PID P3.
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Enter PID (non-negative integer): Enter Arrival Time (>= 0): Enter Service Time (> 0): Error: arrival time must be non-negative (>= 0).
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Enter PID (non-negative integer): Enter Arrival Time (>= 0): Enter Service Time (> 0): Error: service time must be positive (> 0).
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Enter PID to modify: Enter new Arrival Time (>= 0): Error: arrival time must be non-negative (>= 0).
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Enter PID to modify: Enter new Arrival Time (>= 0): Error: invalid arrival time input.
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Enter PID to modify: Error: PID P99 does not exist.
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Cleared all processes.
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: 
+No processes in the system.
+
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: 
+No processes to schedule (empty process set).
+
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Enter PID (non-negative integer): Enter Arrival Time (>= 0): Enter Service Time (> 0): Added P1 (arrival=4, service=2, order=0).
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Enter PID (non-negative integer): Enter Arrival Time (>= 0): Enter Service Time (> 0): Added P2 (arrival=0, service=3, order=1).
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: 
+=== CPU EXECUTION TIMELINE ===
+RUN : P2 from 0 to 3 (arrival=0, service=3)
+IDLE: 3 to 4 (duration=1)
+RUN : P1 from 4 to 6 (arrival=4, service=2)
+
+=== FCFS SCHEDULING RESULTS ===
+PID   Arrival  Service  Start    Finish   Waiting  Turnaround
+-------------------------------------------------------------
+P2    0        3        0        3        0        3         
+P1    4        2        4        6        0        2         
+-------------------------------------------------------------
+Total processes        : 2
+Total service time     : 5
+Total idle time        : 1 (1 idle interval(s))
+Final completion time  : 6
+Average waiting time   : 0.00
+Average turnaround time: 2.50
+CPU utilization        : 83.33%
+
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Enter PID to modify: Enter new Arrival Time (>= 0): Updated P1 arrival time: 4 -> 0.
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Enter PID (non-negative integer): Enter Arrival Time (>= 0): Enter Service Time (> 0): Added P3 (arrival=0, service=4, order=2).
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: 
+=== CPU EXECUTION TIMELINE ===
+RUN : P1 from 0 to 2 (arrival=0, service=2)
+RUN : P2 from 2 to 5 (arrival=0, service=3)
+RUN : P3 from 5 to 9 (arrival=0, service=4)
+
+=== FCFS SCHEDULING RESULTS ===
+PID   Arrival  Service  Start    Finish   Waiting  Turnaround
+-------------------------------------------------------------
+P1    0        2        0        2        0        2         
+P2    0        3        2        5        2        5         
+P3    0        4        5        9        5        9         
+-------------------------------------------------------------
+Total processes        : 3
+Total service time     : 9
+Total idle time        : 0 (0 idle interval(s))
+Final completion time  : 9
+Average waiting time   : 2.33
+Average turnaround time: 5.33
+CPU utilization        : 100.00%
+
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Cleared all processes.
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Enter PID (non-negative integer): Enter Arrival Time (>= 0): Enter Service Time (> 0): Added P1 (arrival=5, service=2, order=0).
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Enter PID (non-negative integer): Enter Arrival Time (>= 0): Enter Service Time (> 0): Added P2 (arrival=10, service=3, order=1).
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: 
+=== CPU EXECUTION TIMELINE ===
+IDLE: 0 to 5 (duration=5)
+RUN : P1 from 5 to 7 (arrival=5, service=2)
+IDLE: 7 to 10 (duration=3)
+RUN : P2 from 10 to 13 (arrival=10, service=3)
+
+=== FCFS SCHEDULING RESULTS ===
+PID   Arrival  Service  Start    Finish   Waiting  Turnaround
+-------------------------------------------------------------
+P1    5        2        5        7        0        2         
+P2    10       3        10       13       0        3         
+-------------------------------------------------------------
+Total processes        : 2
+Total service time     : 5
+Total idle time        : 8 (2 idle interval(s))
+Final completion time  : 13
+Average waiting time   : 0.00
+Average turnaround time: 2.50
+CPU utilization        : 38.46%
+
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Cleared all processes.
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Enter PID (non-negative integer): Enter Arrival Time (>= 0): Enter Service Time (> 0): Added P1 (arrival=30000, service=30000, order=0).
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Enter PID (non-negative integer): Enter Arrival Time (>= 0): Enter Service Time (> 0): Added P2 (arrival=30000, service=10000, order=1).
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: 
+=== CPU EXECUTION TIMELINE ===
+IDLE: 0 to 30000 (duration=30000)
+RUN : P1 from 30000 to 60000 (arrival=30000, service=30000)
+RUN : P2 from 60000 to 70000 (arrival=30000, service=10000)
+
+=== FCFS SCHEDULING RESULTS ===
+PID   Arrival  Service  Start    Finish   Waiting  Turnaround
+-------------------------------------------------------------
+P1    30000    30000    30000    60000    0        30000     
+P2    30000    10000    60000    70000    30000    40000     
+-------------------------------------------------------------
+Total processes        : 2
+Total service time     : 40000
+Total idle time        : 30000 (1 idle interval(s))
+Final completion time  : 70000
+Average waiting time   : 15000.00
+Average turnaround time: 35000.00
+CPU utilization        : 57.14%
+
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Restored 10 default processes (P0..P9).
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: 
+=== CPU EXECUTION TIMELINE ===
+RUN : P0 from 0 to 3 (arrival=0, service=3)
+RUN : P1 from 3 to 8 (arrival=1, service=5)
+RUN : P2 from 8 to 13 (arrival=2, service=5)
+RUN : P3 from 13 to 15 (arrival=3, service=2)
+RUN : P4 from 15 to 19 (arrival=4, service=4)
+RUN : P5 from 19 to 22 (arrival=5, service=3)
+RUN : P6 from 22 to 28 (arrival=6, service=6)
+RUN : P7 from 28 to 30 (arrival=7, service=2)
+RUN : P8 from 30 to 34 (arrival=8, service=4)
+RUN : P9 from 34 to 35 (arrival=9, service=1)
+
+=== FCFS SCHEDULING RESULTS ===
+PID   Arrival  Service  Start    Finish   Waiting  Turnaround
+-------------------------------------------------------------
+P0    0        3        0        3        0        3         
+P1    1        5        3        8        2        7         
+P2    2        5        8        13       6        11        
+P3    3        2        13       15       10       12        
+P4    4        4        15       19       11       15        
+P5    5        3        19       22       14       17        
+P6    6        6        22       28       16       22        
+P7    7        2        28       30       21       23        
+P8    8        4        30       34       22       26        
+P9    9        1        34       35       25       26        
+-------------------------------------------------------------
+Total processes        : 10
+Total service time     : 35
+Total idle time        : 0 (0 idle interval(s))
+Final completion time  : 35
+Average waiting time   : 12.70
+Average turnaround time: 16.20
+CPU utilization        : 100.00%
+
+=== FCFS Process Scheduling Menu ===
+1. List processes
+2. Add process
+3. Change arrival
+4. Schedule
+5. Restore defaults
+6. Clear all
+0. Exit
+Select option: Simulation finished.

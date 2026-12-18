@@ -1,0 +1,20 @@
+# Compiled binaries & build artifacts
+*.exe
+*.EXE
+*.obj
+*.OBJ
+*.o
+*.pdb
+*.PDB
+*.ilk
+*.map
+*.err
+*.lnk
+*.log
+*.tmp
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+~$*.docx
+.vscode/

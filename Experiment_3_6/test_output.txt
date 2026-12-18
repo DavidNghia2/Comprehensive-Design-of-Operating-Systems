@@ -1,0 +1,129 @@
+============================================================
+  EXPERIMENT 3.6: ENHANCED CLOCK PAGE REPLACEMENT (DOS)
+  Virtual Pages: P0-P9 (10) | Physical Frames: F0-F4 (5)
+============================================================
+Type 'help' for commands, 'exit' to quit.
+
+clock> [LOAD]  access(0,R): Fault -> loaded P0 into F0 (A=1,M=0), Hand=F1
+
+clock> [LOAD]  access(1,W): Fault -> loaded P1 into F1 (A=1,M=1), Hand=F2
+
+clock> [LOAD]  access(2,R): Fault -> loaded P2 into F2 (A=1,M=0), Hand=F3
+
+clock> [LOAD]  access(3,W): Fault -> loaded P3 into F3 (A=1,M=1), Hand=F4
+
+clock> [LOAD]  access(4,R): Fault -> loaded P4 into F4 (A=1,M=0), Hand=F0
+
+clock> 
++-------+------+---+---+-------+------+
+| Frame | Page | A | M | Class | Hand |
++-------+------+---+---+-------+------+
+|  F0   |  P0  | 1 | 0 |   3   |  <-  |
+|  F1   |  P1  | 1 | 1 |   4   |      |
+|  F2   |  P2  | 1 | 0 |   3   |      |
+|  F3   |  P3  | 1 | 1 |   4   |      |
+|  F4   |  P4  | 1 | 0 |   3   |      |
++-------+------+---+---+-------+------+
+
+clock> [MOD]   modify(0,1,0): F0 (P0) updated -> (A=1,M=0), Class 3
+
+clock> [MOD]   modify(1,0,1): F1 (P1) updated -> (A=0,M=1), Class 2
+
+clock> [MOD]   modify(2,1,1): F2 (P2) updated -> (A=1,M=1), Class 4
+
+clock> [MOD]   modify(3,0,0): F3 (P3) updated -> (A=0,M=0), Class 1
+
+clock> [MOD]   modify(4,0,0): F4 (P4) updated -> (A=0,M=0), Class 1
+
+clock> [MOD]   modify(4,1,0): F4 (P4) updated -> (A=1,M=0), Class 3
+
+clock> 
++-------+------+---+---+-------+------+
+| Frame | Page | A | M | Class | Hand |
++-------+------+---+---+-------+------+
+|  F0   |  P0  | 1 | 0 |   3   |  <-  |
+|  F1   |  P1  | 0 | 1 |   2   |      |
+|  F2   |  P2  | 1 | 1 |   4   |      |
+|  F3   |  P3  | 0 | 0 |   1   |      |
+|  F4   |  P4  | 1 | 0 |   3   |      |
++-------+------+---+---+-------+------+
+
+clock> [REPL]  access(5,R): Fault -> Victim P3 (F3) [First scan, WB=No]
+        Loaded P5 into F3 (A=1,M=0), Next Hand=F4
+
+clock> [REPL]  access(6,R): Fault -> Victim P1 (F1) [Second scan, WB=Yes]
+        Loaded P6 into F1 (A=1,M=0), Next Hand=F2
+
+clock> [REPL]  access(7,W): Fault -> Victim P4 (F4) [First scan, WB=No]
+        Loaded P7 into F4 (A=1,M=1), Next Hand=F0
+
+clock> [REPL]  access(8,R): Fault -> Victim P0 (F0) [First scan, WB=No]
+        Loaded P8 into F0 (A=1,M=0), Next Hand=F1
+
+clock> 
++-------+------+---+---+-------+------+
+| Frame | Page | A | M | Class | Hand |
++-------+------+---+---+-------+------+
+|  F0   |  P8  | 1 | 0 |   3   |      |
+|  F1   |  P6  | 1 | 0 |   3   |  <-  |
+|  F2   |  P2  | 1 | 1 |   4   |      |
+|  F3   |  P5  | 1 | 0 |   3   |      |
+|  F4   |  P7  | 1 | 1 |   4   |      |
++-------+------+---+---+-------+------+
+
+clock> 
+--- Simulation Statistics ---
+  Total Accesses : 9
+  Page Hits      : 0 (0.00%)
+  Page Faults    : 9
+  Replacements   : 4
+  Write-backs    : 1
+  Clock Hand     : F1
+
+clock> [HIT]   access(8,R): P8 in F0 -> (A=1,M=0), Hand=F1
+
+clock> [REPL]  access(9,R): Fault -> Victim P6 (F1) [Restart-First scan, WB=No]
+        Loaded P9 into F1 (A=1,M=0), Next Hand=F2
+
+clock> 
++-------+------+---+---+-------+------+
+| Frame | Page | A | M | Class | Hand |
++-------+------+---+---+-------+------+
+|  F0   |  P8  | 0 | 0 |   1   |      |
+|  F1   |  P9  | 1 | 0 |   3   |      |
+|  F2   |  P2  | 0 | 1 |   2   |  <-  |
+|  F3   |  P5  | 0 | 0 |   1   |      |
+|  F4   |  P7  | 0 | 1 |   2   |      |
++-------+------+---+---+-------+------+
+
+clock> 
+--- Simulation Statistics ---
+  Total Accesses : 11
+  Page Hits      : 1 (9.09%)
+  Page Faults    : 10
+  Replacements   : 5
+  Write-backs    : 1
+  Clock Hand     : F2
+
+clock> [Error] Invalid page P12 (valid range: 0..9).
+
+clock> [Error] Invalid operation 'X' (use R or W).
+
+clock> [Error] Page P3 is not currently resident in RAM.
+
+clock> [Error] Flags A and M must be 0 or 1.
+
+clock> [OK] Simulator reset: all frames empty, hand at F0.
+
+clock> 
++-------+------+---+---+-------+------+
+| Frame | Page | A | M | Class | Hand |
++-------+------+---+---+-------+------+
+|  F0   |  --  | - | - |   -   |  <-  |
+|  F1   |  --  | - | - |   -   |      |
+|  F2   |  --  | - | - |   -   |      |
+|  F3   |  --  | - | - |   -   |      |
+|  F4   |  --  | - | - |   -   |      |
++-------+------+---+---+-------+------+
+
+clock> Exiting Enhanced Clock Simulator.

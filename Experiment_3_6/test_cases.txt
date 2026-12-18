@@ -1,0 +1,41 @@
+========================================================================
+EXPERIMENT 3.6: ENHANCED CLOCK PAGE REPLACEMENT - TEST SPECIFICATION
+========================================================================
+System: 10 virtual pages (P0-P9), 5 physical frames (F0-F4), hand at F0.
+
+T01: Initial Loading of 5 Pages (Slide 34)
+  Input   : access(0,R), access(1,W), access(2,R), access(3,W), access(4,R), showdetail
+  Expected: 5 page faults, 0 hits; F0:P0(1,0), F1:P1(1,1), F2:P2(1,0),
+            F3:P3(1,1), F4:P4(1,0); hand wraps back to F0.
+
+T02: Dynamic Flag Modification - 6 Operations (>5 required, Slide 35)
+  Input   : modify(0,1,0), modify(1,0,1), modify(2,1,1), modify(3,0,0),
+            modify(4,0,0), modify(4,1,0), showdetail
+  Expected: F0:P0(1,0), F1:P1(0,1), F2:P2(1,1), F3:P3(0,0), F4:P4(1,0).
+
+T03: First-Scan Clean Replacement (Slide 36)
+  Input   : access(5,R)
+  Expected: First scan selects Class 1 F3:P3(0,0); no write-back;
+            loads P5(1,0) into F3; hand advances to F4.
+
+T04: Multi-Step Replacements - Dirty Write-Back & Subsequent Scans (Slide 37-38)
+  Input   : access(6,R), access(7,W), access(8,R), showdetail, stats
+  Expected: P6(R) -> Second scan evicts P1(F1, dirty WB=Yes), clears F4/F0 A-bits, hand->F2;
+            P7(W) -> First scan evicts P4(F4, clean WB=No), loads P7(1,1), hand->F0;
+            P8(R) -> First scan evicts P0(F0, clean WB=No), loads P8(1,0), hand->F1;
+            Stats: 9 faults, 0 hits, 4 replacements, 1 write-back; hand at F1.
+
+T05: Page Hit Behavior (Slide 38)
+  Input   : access(8,R)
+  Expected: Page hit in F0; hits=1; hand remains unchanged at F1.
+
+T06: Case 3 Full Restart Scan (All A=1)
+  Input   : access(9,R), showdetail, stats
+  Expected: All 5 frames have A=1. Scan 1 fails; Scan 2 clears all A=0 and fails;
+            Restart-First scan selects F1:P6(0,0) (clean, WB=No), loads P9(1,0), hand->F2.
+            Stats: 11 accesses, 1 hit, 10 faults, 5 replacements, 1 write-back.
+
+T07: Error Handling & Reset Verification
+  Input   : access(12,R), access(0,X), modify(3,0,0), modify(8,2,0), reset, showdetail, exit
+  Expected: Invalid page, invalid op, non-resident modify, and invalid bit rejected;
+            reset clears all 5 frames to empty and resets hand to F0.

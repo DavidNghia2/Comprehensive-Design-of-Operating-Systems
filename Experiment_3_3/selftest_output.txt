@@ -1,0 +1,43 @@
+PASS initial state
+ACQUIRED: P2 holds s1 (count=0).
+PASS P2 acquires s1
+BLOCKED: P3 waits on s1 (count=-1).
+PASS P3 blocks on s1
+BLOCKED: P4 waits on s1 (count=-2).
+PASS P4 blocks on s1
+RELEASED: P2 signals s1; WOKEN: P3 now holds it (count=-1).
+PASS signal wakes P3 (FIFO)
+RELEASED: P3 signals s1; WOKEN: P4 now holds it (count=0).
+PASS signal wakes P4 (FIFO)
+RELEASED: P4 signals s1; now free (count=1).
+PASS signal frees s1
+ERROR: s1 is free. No resource to release.
+PASS reject signaling free semaphore
+ERROR: Unknown semaphore 's5'. Use s0..s4.
+PASS reject unknown semaphore
+ERROR: PID must be between 0 and 19.
+PASS reject invalid PID
+ACQUIRED: P1 holds s0 (count=0).
+PASS P1 acquires s0
+ERROR: P1 already holds s0.
+PASS reject duplicate acquire
+BLOCKED: P2 waits on s0 (count=-1).
+PASS P2 blocked on s0
+ERROR: P2 is blocked on s0 and cannot issue another operation.
+PASS blocked process cannot acquire another
+RELEASED: P1 signals s0; WOKEN: P2 now holds it (count=0).
+PASS wake blocked P2
+ACQUIRED: P2 holds s2 (count=0).
+PASS awakened P2 can acquire another
+
+Final self-test state:
+
+=== SEMAPHORE STATES ===
+s0 | count=0 | owner=P2 | waiting=[]
+s1 | count=1 | owner=none | waiting=[]
+s2 | count=0 | owner=P2 | waiting=[]
+s3 | count=1 | owner=none | waiting=[]
+s4 | count=1 | owner=none | waiting=[]
+========================
+
+ALL TESTS PASSED

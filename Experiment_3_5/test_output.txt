@@ -1,0 +1,459 @@
+Banker's Algorithm Simulator initialized with default 5x3 state.
+
+====================================================================
+  SYSTEM RESOURCE STATE (Processes: 5, Resource Types: 3)
+====================================================================
+  Total Resources    : A=10  B=5  C=7
+  Available Resources: A=3  B=3  C=2
+--------------------------------------------------------------------
+  Proc | Allocation | Max       | Need
+       |  A  B  C   |  A  B  C  |  A  B  C 
+--------------------------------------------------------------------
+  P0   |  0  1  0   |  7  5  3  |  7  4  3 
+  P1   |  2  0  0   |  3  2  2  |  1  2  2 
+  P2   |  3  0  2   |  9  0  2  |  6  0  0 
+  P3   |  2  1  1   |  2  2  2  |  0  1  1 
+  P4   |  0  0  2   |  4  3  3  |  4  3  1 
+====================================================================
+
++------------------------------------------------------------------+
+|       EXPERIMENT 3.5: BANKER'S ALGORITHM SIMULATOR (DOS)         |
++------------------------------------------------------------------+
+|  1. Display System State (Total, Available, Max, Alloc, Need)    |
+|  2. Run Safety Algorithm Check                                   |
+|  3. Request Single Resource (Process ID, Resource ID, Quantity)  |
+|  4. Request Resource Vector (Process ID, r0..rm-1)               |
+|  5. Release Allocated Resources                                  |
+|  6. Reset to Default State (5 Processes, 3 Resources: A, B, C)   |
+|  7. Configure Custom System State (n >= 3, m >= 3)               |
+|  0. Exit                                                         |
++------------------------------------------------------------------+
+Select option (0-7): 
+--- Safety Algorithm Trace ---
+  Initial Work = (3,3,2)
+  [Pass 1] P1: Need=(1,2,2) <= Work=(3,3,2) -> New Work=(5,3,2)
+  [Pass 1] P3: Need=(0,1,1) <= Work=(5,3,2) -> New Work=(7,4,3)
+  [Pass 1] P4: Need=(4,3,1) <= Work=(7,4,3) -> New Work=(7,4,5)
+  [Pass 2] P0: Need=(7,4,3) <= Work=(7,4,5) -> New Work=(7,5,5)
+  [Pass 2] P2: Need=(6,0,0) <= Work=(7,5,5) -> New Work=(10,5,7)
+  Result: SYSTEM IS SAFE.
+  Safe Sequence: P1 -> P3 -> P4 -> P0 -> P2
+
++------------------------------------------------------------------+
+|       EXPERIMENT 3.5: BANKER'S ALGORITHM SIMULATOR (DOS)         |
++------------------------------------------------------------------+
+|  1. Display System State (Total, Available, Max, Alloc, Need)    |
+|  2. Run Safety Algorithm Check                                   |
+|  3. Request Single Resource (Process ID, Resource ID, Quantity)  |
+|  4. Request Resource Vector (Process ID, r0..rm-1)               |
+|  5. Release Allocated Resources                                  |
+|  6. Reset to Default State (5 Processes, 3 Resources: A, B, C)   |
+|  7. Configure Custom System State (n >= 3, m >= 3)               |
+|  0. Exit                                                         |
++------------------------------------------------------------------+
+Select option (0-7): 
+--- Vector Resource Request (PID, r0..rm-1) ---
+  Enter Process ID (0..n-1):   Enter quantity for Resource A (ID=0):   Enter quantity for Resource B (ID=1):   Enter quantity for Resource C (ID=2): 
+>>> Processing Request: P1 requests (1,0,2)
+    Current Need[P1]   = (1,2,2)
+    Current Available  = (3,3,2)
+  [Step 1 OK] Request <= Need[P1].
+  [Step 2 OK] Request <= Available.
+  [Step 3] Provisional allocation applied:
+           Tentative Available = (2,3,0)
+           Tentative Alloc[P1] = (3,0,2), Need[P1] = (0,2,0)
+
+--- Safety Algorithm Trace ---
+  Initial Work = (2,3,0)
+  [Pass 1] P1: Need=(0,2,0) <= Work=(2,3,0) -> New Work=(5,3,2)
+  [Pass 1] P3: Need=(0,1,1) <= Work=(5,3,2) -> New Work=(7,4,3)
+  [Pass 1] P4: Need=(4,3,1) <= Work=(7,4,3) -> New Work=(7,4,5)
+  [Pass 2] P0: Need=(7,4,3) <= Work=(7,4,5) -> New Work=(7,5,5)
+  [Pass 2] P2: Need=(6,0,0) <= Work=(7,5,5) -> New Work=(10,5,7)
+  Result: SYSTEM IS SAFE.
+  Safe Sequence: P1 -> P3 -> P4 -> P0 -> P2
+
+  [GRANTED] Request by P1 is SAFE and has been committed.
+
++------------------------------------------------------------------+
+|       EXPERIMENT 3.5: BANKER'S ALGORITHM SIMULATOR (DOS)         |
++------------------------------------------------------------------+
+|  1. Display System State (Total, Available, Max, Alloc, Need)    |
+|  2. Run Safety Algorithm Check                                   |
+|  3. Request Single Resource (Process ID, Resource ID, Quantity)  |
+|  4. Request Resource Vector (Process ID, r0..rm-1)               |
+|  5. Release Allocated Resources                                  |
+|  6. Reset to Default State (5 Processes, 3 Resources: A, B, C)   |
+|  7. Configure Custom System State (n >= 3, m >= 3)               |
+|  0. Exit                                                         |
++------------------------------------------------------------------+
+Select option (0-7): 
+--- Vector Resource Request (PID, r0..rm-1) ---
+  Enter Process ID (0..n-1):   Enter quantity for Resource A (ID=0):   Enter quantity for Resource B (ID=1):   Enter quantity for Resource C (ID=2): 
+>>> Processing Request: P4 requests (3,3,0)
+    Current Need[P4]   = (4,3,1)
+    Current Available  = (2,3,0)
+  [Step 1 OK] Request <= Need[P4].
+  [DENIED - Step 2 Wait] Request[A]=3 exceeds Available[A]=2.
+  Insufficient available resources; P4 must wait.
+
++------------------------------------------------------------------+
+|       EXPERIMENT 3.5: BANKER'S ALGORITHM SIMULATOR (DOS)         |
++------------------------------------------------------------------+
+|  1. Display System State (Total, Available, Max, Alloc, Need)    |
+|  2. Run Safety Algorithm Check                                   |
+|  3. Request Single Resource (Process ID, Resource ID, Quantity)  |
+|  4. Request Resource Vector (Process ID, r0..rm-1)               |
+|  5. Release Allocated Resources                                  |
+|  6. Reset to Default State (5 Processes, 3 Resources: A, B, C)   |
+|  7. Configure Custom System State (n >= 3, m >= 3)               |
+|  0. Exit                                                         |
++------------------------------------------------------------------+
+Select option (0-7): 
+[OK] System reset to default 5-process, 3-resource state.
+
+====================================================================
+  SYSTEM RESOURCE STATE (Processes: 5, Resource Types: 3)
+====================================================================
+  Total Resources    : A=10  B=5  C=7
+  Available Resources: A=3  B=3  C=2
+--------------------------------------------------------------------
+  Proc | Allocation | Max       | Need
+       |  A  B  C   |  A  B  C  |  A  B  C 
+--------------------------------------------------------------------
+  P0   |  0  1  0   |  7  5  3  |  7  4  3 
+  P1   |  2  0  0   |  3  2  2  |  1  2  2 
+  P2   |  3  0  2   |  9  0  2  |  6  0  0 
+  P3   |  2  1  1   |  2  2  2  |  0  1  1 
+  P4   |  0  0  2   |  4  3  3  |  4  3  1 
+====================================================================
+
++------------------------------------------------------------------+
+|       EXPERIMENT 3.5: BANKER'S ALGORITHM SIMULATOR (DOS)         |
++------------------------------------------------------------------+
+|  1. Display System State (Total, Available, Max, Alloc, Need)    |
+|  2. Run Safety Algorithm Check                                   |
+|  3. Request Single Resource (Process ID, Resource ID, Quantity)  |
+|  4. Request Resource Vector (Process ID, r0..rm-1)               |
+|  5. Release Allocated Resources                                  |
+|  6. Reset to Default State (5 Processes, 3 Resources: A, B, C)   |
+|  7. Configure Custom System State (n >= 3, m >= 3)               |
+|  0. Exit                                                         |
++------------------------------------------------------------------+
+Select option (0-7): 
+--- Single-Resource Request (PID, Resource ID, Quantity) ---
+  Resource IDs: 0=A 1=B 2=C 
+  Enter Process ID (0..n-1):   Enter Resource ID (0..m-1):   Enter Requested Quantity:   Single Request Interpreted: P4 requests 3 unit(s) of A (ID=0)
+
+>>> Processing Request: P4 requests (3,0,0)
+    Current Need[P4]   = (4,3,1)
+    Current Available  = (3,3,2)
+  [Step 1 OK] Request <= Need[P4].
+  [Step 2 OK] Request <= Available.
+  [Step 3] Provisional allocation applied:
+           Tentative Available = (0,3,2)
+           Tentative Alloc[P4] = (3,0,2), Need[P4] = (1,3,1)
+
+--- Safety Algorithm Trace ---
+  Initial Work = (0,3,2)
+  [Pass 1] P3: Need=(0,1,1) <= Work=(0,3,2) -> New Work=(2,4,3)
+  [Pass 1] P4: Need=(1,3,1) <= Work=(2,4,3) -> New Work=(5,4,5)
+  [Pass 2] P1: Need=(1,2,2) <= Work=(5,4,5) -> New Work=(7,4,5)
+  [Pass 2] P2: Need=(6,0,0) <= Work=(7,4,5) -> New Work=(10,4,7)
+  [Pass 3] P0: Need=(7,4,3) <= Work=(10,4,7) -> New Work=(10,5,7)
+  Result: SYSTEM IS SAFE.
+  Safe Sequence: P3 -> P4 -> P1 -> P2 -> P0
+
+  [GRANTED] Request by P4 is SAFE and has been committed.
+
++------------------------------------------------------------------+
+|       EXPERIMENT 3.5: BANKER'S ALGORITHM SIMULATOR (DOS)         |
++------------------------------------------------------------------+
+|  1. Display System State (Total, Available, Max, Alloc, Need)    |
+|  2. Run Safety Algorithm Check                                   |
+|  3. Request Single Resource (Process ID, Resource ID, Quantity)  |
+|  4. Request Resource Vector (Process ID, r0..rm-1)               |
+|  5. Release Allocated Resources                                  |
+|  6. Reset to Default State (5 Processes, 3 Resources: A, B, C)   |
+|  7. Configure Custom System State (n >= 3, m >= 3)               |
+|  0. Exit                                                         |
++------------------------------------------------------------------+
+Select option (0-7): 
+[OK] System reset to default 5-process, 3-resource state.
+
+====================================================================
+  SYSTEM RESOURCE STATE (Processes: 5, Resource Types: 3)
+====================================================================
+  Total Resources    : A=10  B=5  C=7
+  Available Resources: A=3  B=3  C=2
+--------------------------------------------------------------------
+  Proc | Allocation | Max       | Need
+       |  A  B  C   |  A  B  C  |  A  B  C 
+--------------------------------------------------------------------
+  P0   |  0  1  0   |  7  5  3  |  7  4  3 
+  P1   |  2  0  0   |  3  2  2  |  1  2  2 
+  P2   |  3  0  2   |  9  0  2  |  6  0  0 
+  P3   |  2  1  1   |  2  2  2  |  0  1  1 
+  P4   |  0  0  2   |  4  3  3  |  4  3  1 
+====================================================================
+
++------------------------------------------------------------------+
+|       EXPERIMENT 3.5: BANKER'S ALGORITHM SIMULATOR (DOS)         |
++------------------------------------------------------------------+
+|  1. Display System State (Total, Available, Max, Alloc, Need)    |
+|  2. Run Safety Algorithm Check                                   |
+|  3. Request Single Resource (Process ID, Resource ID, Quantity)  |
+|  4. Request Resource Vector (Process ID, r0..rm-1)               |
+|  5. Release Allocated Resources                                  |
+|  6. Reset to Default State (5 Processes, 3 Resources: A, B, C)   |
+|  7. Configure Custom System State (n >= 3, m >= 3)               |
+|  0. Exit                                                         |
++------------------------------------------------------------------+
+Select option (0-7): 
+--- Single-Resource Request (PID, Resource ID, Quantity) ---
+  Resource IDs: 0=A 1=B 2=C 
+  Enter Process ID (0..n-1):   Enter Resource ID (0..m-1):   Enter Requested Quantity:   Single Request Interpreted: P0 requests 3 unit(s) of B (ID=1)
+
+>>> Processing Request: P0 requests (0,3,0)
+    Current Need[P0]   = (7,4,3)
+    Current Available  = (3,3,2)
+  [Step 1 OK] Request <= Need[P0].
+  [Step 2 OK] Request <= Available.
+  [Step 3] Provisional allocation applied:
+           Tentative Available = (3,0,2)
+           Tentative Alloc[P0] = (0,4,0), Need[P0] = (7,1,3)
+
+--- Safety Algorithm Trace ---
+  Initial Work = (3,0,2)
+  [Pass 1] No unfinished process satisfies Need <= Work=(3,0,2).
+  Unfinished processes: P0 P1 P2 P3 P4 
+  Result: SYSTEM IS UNSAFE (No safe sequence exists).
+
+  [DENIED - UNSAFE] Provisional allocation ROLLED BACK!
+  Restored Available = (3,3,2), Alloc[P0] = (0,1,0), Need[P0] = (7,4,3)
+  Process P0 must wait to avoid potential deadlock.
+
++------------------------------------------------------------------+
+|       EXPERIMENT 3.5: BANKER'S ALGORITHM SIMULATOR (DOS)         |
++------------------------------------------------------------------+
+|  1. Display System State (Total, Available, Max, Alloc, Need)    |
+|  2. Run Safety Algorithm Check                                   |
+|  3. Request Single Resource (Process ID, Resource ID, Quantity)  |
+|  4. Request Resource Vector (Process ID, r0..rm-1)               |
+|  5. Release Allocated Resources                                  |
+|  6. Reset to Default State (5 Processes, 3 Resources: A, B, C)   |
+|  7. Configure Custom System State (n >= 3, m >= 3)               |
+|  0. Exit                                                         |
++------------------------------------------------------------------+
+Select option (0-7): 
+--- Single-Resource Request (PID, Resource ID, Quantity) ---
+  Resource IDs: 0=A 1=B 2=C 
+  Enter Process ID (0..n-1):   Enter Resource ID (0..m-1):   Enter Requested Quantity:   Single Request Interpreted: P3 requests 1 unit(s) of B (ID=1)
+
+>>> Processing Request: P3 requests (0,1,0)
+    Current Need[P3]   = (0,1,1)
+    Current Available  = (3,3,2)
+  [Step 1 OK] Request <= Need[P3].
+  [Step 2 OK] Request <= Available.
+  [Step 3] Provisional allocation applied:
+           Tentative Available = (3,2,2)
+           Tentative Alloc[P3] = (2,2,1), Need[P3] = (0,0,1)
+
+--- Safety Algorithm Trace ---
+  Initial Work = (3,2,2)
+  [Pass 1] P1: Need=(1,2,2) <= Work=(3,2,2) -> New Work=(5,2,2)
+  [Pass 1] P3: Need=(0,0,1) <= Work=(5,2,2) -> New Work=(7,4,3)
+  [Pass 1] P4: Need=(4,3,1) <= Work=(7,4,3) -> New Work=(7,4,5)
+  [Pass 2] P0: Need=(7,4,3) <= Work=(7,4,5) -> New Work=(7,5,5)
+  [Pass 2] P2: Need=(6,0,0) <= Work=(7,5,5) -> New Work=(10,5,7)
+  Result: SYSTEM IS SAFE.
+  Safe Sequence: P1 -> P3 -> P4 -> P0 -> P2
+
+  [GRANTED] Request by P3 is SAFE and has been committed.
+
++------------------------------------------------------------------+
+|       EXPERIMENT 3.5: BANKER'S ALGORITHM SIMULATOR (DOS)         |
++------------------------------------------------------------------+
+|  1. Display System State (Total, Available, Max, Alloc, Need)    |
+|  2. Run Safety Algorithm Check                                   |
+|  3. Request Single Resource (Process ID, Resource ID, Quantity)  |
+|  4. Request Resource Vector (Process ID, r0..rm-1)               |
+|  5. Release Allocated Resources                                  |
+|  6. Reset to Default State (5 Processes, 3 Resources: A, B, C)   |
+|  7. Configure Custom System State (n >= 3, m >= 3)               |
+|  0. Exit                                                         |
++------------------------------------------------------------------+
+Select option (0-7): 
+====================================================================
+  SYSTEM RESOURCE STATE (Processes: 5, Resource Types: 3)
+====================================================================
+  Total Resources    : A=10  B=5  C=7
+  Available Resources: A=3  B=2  C=2
+--------------------------------------------------------------------
+  Proc | Allocation | Max       | Need
+       |  A  B  C   |  A  B  C  |  A  B  C 
+--------------------------------------------------------------------
+  P0   |  0  1  0   |  7  5  3  |  7  4  3 
+  P1   |  2  0  0   |  3  2  2  |  1  2  2 
+  P2   |  3  0  2   |  9  0  2  |  6  0  0 
+  P3   |  2  2  1   |  2  2  2  |  0  0  1 
+  P4   |  0  0  2   |  4  3  3  |  4  3  1 
+====================================================================
+
++------------------------------------------------------------------+
+|       EXPERIMENT 3.5: BANKER'S ALGORITHM SIMULATOR (DOS)         |
++------------------------------------------------------------------+
+|  1. Display System State (Total, Available, Max, Alloc, Need)    |
+|  2. Run Safety Algorithm Check                                   |
+|  3. Request Single Resource (Process ID, Resource ID, Quantity)  |
+|  4. Request Resource Vector (Process ID, r0..rm-1)               |
+|  5. Release Allocated Resources                                  |
+|  6. Reset to Default State (5 Processes, 3 Resources: A, B, C)   |
+|  7. Configure Custom System State (n >= 3, m >= 3)               |
+|  0. Exit                                                         |
++------------------------------------------------------------------+
+Select option (0-7): 
+--- Vector Resource Request (PID, r0..rm-1) ---
+  Enter Process ID (0..n-1):   Enter quantity for Resource A (ID=0):   Enter quantity for Resource B (ID=1):   Enter quantity for Resource C (ID=2): 
+>>> Processing Request: P1 requests (2,0,0)
+    Current Need[P1]   = (1,2,2)
+    Current Available  = (3,2,2)
+  [DENIED - Step 1 Error] Request[A]=2 exceeds Need[P1][A]=1.
+  Process P1 exceeded its declared maximum claim.
+
++------------------------------------------------------------------+
+|       EXPERIMENT 3.5: BANKER'S ALGORITHM SIMULATOR (DOS)         |
++------------------------------------------------------------------+
+|  1. Display System State (Total, Available, Max, Alloc, Need)    |
+|  2. Run Safety Algorithm Check                                   |
+|  3. Request Single Resource (Process ID, Resource ID, Quantity)  |
+|  4. Request Resource Vector (Process ID, r0..rm-1)               |
+|  5. Release Allocated Resources                                  |
+|  6. Reset to Default State (5 Processes, 3 Resources: A, B, C)   |
+|  7. Configure Custom System State (n >= 3, m >= 3)               |
+|  0. Exit                                                         |
++------------------------------------------------------------------+
+Select option (0-7): 
+--- Single-Resource Request (PID, Resource ID, Quantity) ---
+  Resource IDs: 0=A 1=B 2=C 
+  Enter Process ID (0..n-1):   Enter Resource ID (0..m-1):   Enter Requested Quantity:   Single Request Interpreted: P9 requests 1 unit(s) of A (ID=0)
+  [Error] Invalid Process ID P9 (valid range: 0 to 4).
+
++------------------------------------------------------------------+
+|       EXPERIMENT 3.5: BANKER'S ALGORITHM SIMULATOR (DOS)         |
++------------------------------------------------------------------+
+|  1. Display System State (Total, Available, Max, Alloc, Need)    |
+|  2. Run Safety Algorithm Check                                   |
+|  3. Request Single Resource (Process ID, Resource ID, Quantity)  |
+|  4. Request Resource Vector (Process ID, r0..rm-1)               |
+|  5. Release Allocated Resources                                  |
+|  6. Reset to Default State (5 Processes, 3 Resources: A, B, C)   |
+|  7. Configure Custom System State (n >= 3, m >= 3)               |
+|  0. Exit                                                         |
++------------------------------------------------------------------+
+Select option (0-7): 
+--- Single-Resource Request (PID, Resource ID, Quantity) ---
+  Resource IDs: 0=A 1=B 2=C 
+  Enter Process ID (0..n-1):   Enter Resource ID (0..m-1):   Enter Requested Quantity:   [Error] Invalid Resource ID 5 (valid range: 0 to 2).
+
++------------------------------------------------------------------+
+|       EXPERIMENT 3.5: BANKER'S ALGORITHM SIMULATOR (DOS)         |
++------------------------------------------------------------------+
+|  1. Display System State (Total, Available, Max, Alloc, Need)    |
+|  2. Run Safety Algorithm Check                                   |
+|  3. Request Single Resource (Process ID, Resource ID, Quantity)  |
+|  4. Request Resource Vector (Process ID, r0..rm-1)               |
+|  5. Release Allocated Resources                                  |
+|  6. Reset to Default State (5 Processes, 3 Resources: A, B, C)   |
+|  7. Configure Custom System State (n >= 3, m >= 3)               |
+|  0. Exit                                                         |
++------------------------------------------------------------------+
+Select option (0-7): 
+--- Single-Resource Request (PID, Resource ID, Quantity) ---
+  Resource IDs: 0=A 1=B 2=C 
+  Enter Process ID (0..n-1):   Enter Resource ID (0..m-1):   Enter Requested Quantity:   Single Request Interpreted: P0 requests -2 unit(s) of A (ID=0)
+  [Error] Negative quantity (-2) for resource A is invalid.
+
++------------------------------------------------------------------+
+|       EXPERIMENT 3.5: BANKER'S ALGORITHM SIMULATOR (DOS)         |
++------------------------------------------------------------------+
+|  1. Display System State (Total, Available, Max, Alloc, Need)    |
+|  2. Run Safety Algorithm Check                                   |
+|  3. Request Single Resource (Process ID, Resource ID, Quantity)  |
+|  4. Request Resource Vector (Process ID, r0..rm-1)               |
+|  5. Release Allocated Resources                                  |
+|  6. Reset to Default State (5 Processes, 3 Resources: A, B, C)   |
+|  7. Configure Custom System State (n >= 3, m >= 3)               |
+|  0. Exit                                                         |
++------------------------------------------------------------------+
+Select option (0-7): 
+--- Release Resources ---
+  Enter Process ID (0..n-1):   Enter Resource ID (0..m-1):   Enter Quantity to Release:   [OK] P3 released 1 unit(s) of B. New Available = (3,3,2)
+
++------------------------------------------------------------------+
+|       EXPERIMENT 3.5: BANKER'S ALGORITHM SIMULATOR (DOS)         |
++------------------------------------------------------------------+
+|  1. Display System State (Total, Available, Max, Alloc, Need)    |
+|  2. Run Safety Algorithm Check                                   |
+|  3. Request Single Resource (Process ID, Resource ID, Quantity)  |
+|  4. Request Resource Vector (Process ID, r0..rm-1)               |
+|  5. Release Allocated Resources                                  |
+|  6. Reset to Default State (5 Processes, 3 Resources: A, B, C)   |
+|  7. Configure Custom System State (n >= 3, m >= 3)               |
+|  0. Exit                                                         |
++------------------------------------------------------------------+
+Select option (0-7): 
+--- Configure Custom System State (n >= 3, m >= 3) ---
+  Number of processes n (3..10):   Number of resource types m (3..10):   Total instances of Resource A:   Total instances of Resource B:   Total instances of Resource C:   Enter Max matrix:
+    Max[P0][A]:     Max[P0][B]:     Max[P0][C]:     Max[P1][A]:     Max[P1][B]:     Max[P1][C]:     Max[P2][A]:     Max[P2][B]:     Max[P2][C]:   Enter Allocation matrix:
+    Allocation[P0][A]:     Allocation[P0][B]:     Allocation[P0][C]:     Allocation[P1][A]:     Allocation[P1][B]:     Allocation[P1][C]:     Allocation[P2][A]:     Allocation[P2][B]:     Allocation[P2][C]:   [OK] Custom system state (3 processes, 3 resources) loaded.
+
+====================================================================
+  SYSTEM RESOURCE STATE (Processes: 3, Resource Types: 3)
+====================================================================
+  Total Resources    : A=6  B=5  C=4
+  Available Resources: A=3  B=3  C=2
+--------------------------------------------------------------------
+  Proc | Allocation | Max       | Need
+       |  A  B  C   |  A  B  C  |  A  B  C 
+--------------------------------------------------------------------
+  P0   |  1  1  0   |  4  3  2  |  3  2  2 
+  P1   |  1  1  1   |  3  2  2  |  2  1  1 
+  P2   |  1  0  1   |  2  2  2  |  1  2  1 
+====================================================================
+
++------------------------------------------------------------------+
+|       EXPERIMENT 3.5: BANKER'S ALGORITHM SIMULATOR (DOS)         |
++------------------------------------------------------------------+
+|  1. Display System State (Total, Available, Max, Alloc, Need)    |
+|  2. Run Safety Algorithm Check                                   |
+|  3. Request Single Resource (Process ID, Resource ID, Quantity)  |
+|  4. Request Resource Vector (Process ID, r0..rm-1)               |
+|  5. Release Allocated Resources                                  |
+|  6. Reset to Default State (5 Processes, 3 Resources: A, B, C)   |
+|  7. Configure Custom System State (n >= 3, m >= 3)               |
+|  0. Exit                                                         |
++------------------------------------------------------------------+
+Select option (0-7): 
+--- Safety Algorithm Trace ---
+  Initial Work = (3,3,2)
+  [Pass 1] P0: Need=(3,2,2) <= Work=(3,3,2) -> New Work=(4,4,2)
+  [Pass 1] P1: Need=(2,1,1) <= Work=(4,4,2) -> New Work=(5,5,3)
+  [Pass 1] P2: Need=(1,2,1) <= Work=(5,5,3) -> New Work=(6,5,4)
+  Result: SYSTEM IS SAFE.
+  Safe Sequence: P0 -> P1 -> P2
+
++------------------------------------------------------------------+
+|       EXPERIMENT 3.5: BANKER'S ALGORITHM SIMULATOR (DOS)         |
++------------------------------------------------------------------+
+|  1. Display System State (Total, Available, Max, Alloc, Need)    |
+|  2. Run Safety Algorithm Check                                   |
+|  3. Request Single Resource (Process ID, Resource ID, Quantity)  |
+|  4. Request Resource Vector (Process ID, r0..rm-1)               |
+|  5. Release Allocated Resources                                  |
+|  6. Reset to Default State (5 Processes, 3 Resources: A, B, C)   |
+|  7. Configure Custom System State (n >= 3, m >= 3)               |
+|  0. Exit                                                         |
++------------------------------------------------------------------+
+Select option (0-7): 
+Exiting Banker's Algorithm Simulator. Goodbye!
